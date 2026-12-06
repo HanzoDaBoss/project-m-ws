@@ -31,10 +31,18 @@ io.on("connection", (socket) => {
     // Listen for "send_message" events from the connected client
     socket.on("send_message", (data) => {
         // Emit the received message data to all connected clients
-        const {senderId, body, senderNickname, senderGender, room} = data;
+        const {
+            senderId,
+            ciphertext,
+            nonce,
+            senderNickname,
+            senderGender,
+            room,
+        } = data;
         socket.to(room).emit("receive_message", {
             senderId,
-            body,
+            ciphertext,
+            nonce,
             senderNickname,
             senderGender,
         });
