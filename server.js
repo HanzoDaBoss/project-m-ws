@@ -35,6 +35,7 @@ io.on("connection", (socket) => {
             senderId,
             ciphertext,
             nonce,
+            encryptedMessageKeys,
             senderNickname,
             senderGender,
             room,
@@ -43,6 +44,7 @@ io.on("connection", (socket) => {
             senderId,
             ciphertext,
             nonce,
+            encryptedMessageKeys,
             senderNickname,
             senderGender,
         });
