@@ -21,16 +21,22 @@ const io = new Server(server, {
 });
 
 io.on("connection", (socket) => {
-    console.log("User connected ", socket.id); // Log the socket ID of the connected user
+    console.log("User connected:", socket.id);
 
-    socket.on("join_room", (data) => {
-        const {room} = data; // Data sent from client when join_room event emitted
-        socket.join(room); // Join the user to a socket room
+    socket.on("join_room", async ({room}, callback) => {
+        await socket.join(room);
+
+        console.log(`${socket.id} joined room ${room}`);
+
+        callback?.({success: true});
     });
 
-    // Listen for "send_message" events from the connected client
+    socket.on("leave_room", async ({room}) => {
+        await socket.leave(room);
+        console.log(`${socket.id} left room ${room}`);
+    });
+
     socket.on("send_message", (data) => {
-        // Emit the received message data to all connected clients
         const {
             senderId,
             ciphertext,
@@ -40,6 +46,7 @@ io.on("connection", (socket) => {
             senderGender,
             room,
         } = data;
+
         socket.to(room).emit("receive_message", {
             senderId,
             ciphertext,
